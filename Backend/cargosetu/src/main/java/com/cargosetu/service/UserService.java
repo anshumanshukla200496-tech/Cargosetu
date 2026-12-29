@@ -1,0 +1,16 @@
+
+package com.cargosetu.service;
+
+import com.cargosetu.entity.User;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface UserService {
+
+    List<User> getAllUsers();
+
+    Optional<User> getUserById(Long id);
+
+    Optional<User> getUserByEmail(String email);
+}
