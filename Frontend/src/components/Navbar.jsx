@@ -1,12 +1,13 @@
+import { Link } from "react-router-dom";
 
 function Navbar() {
     return (
         <nav className="navbar navbar-expand-lg bg-white shadow-sm">
             <div className="container">
 
-                <a className="navbar-brand fw-bold fs-3" href="/">
+                <Link className="navbar-brand fw-bold fs-3" to="/">
                     🚚 CargoSetu
-                </a>
+                </Link>
 
                 <button
                     className="navbar-toggler"
@@ -21,7 +22,7 @@ function Navbar() {
                     <ul className="navbar-nav ms-auto align-items-lg-center">
 
                         <li className="nav-item">
-                            <a className="nav-link" href="/">Home</a>
+                            <Link className="nav-link" to="/">Home</Link>
                         </li>
 
                         <li className="nav-item">
@@ -37,15 +38,15 @@ function Navbar() {
                         </li>
 
                         <li className="nav-item ms-lg-3">
-                            <button className="btn btn-outline-primary">
+                            <Link className="btn btn-outline-primary" to="/login">
                                 Login
-                            </button>
+                            </Link>
                         </li>
 
                         <li className="nav-item ms-lg-2">
-                            <button className="btn btn-primary">
+                            <Link className="btn btn-primary" to="/register">
                                 Get Started
-                            </button>
+                            </Link>
                         </li>
 
                     </ul>

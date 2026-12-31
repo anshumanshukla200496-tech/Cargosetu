@@ -1,5 +1,39 @@
 
+import { useState } from "react";
+
 function Hero() {
+
+    // Store form values
+    const [formData, setFormData] = useState({
+        pickup: "",
+        delivery: "",
+        weight: ""
+    });
+
+    // Handle input changes
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+
+        setFormData({
+            ...formData,
+            [name]: value
+        });
+    };
+
+    // Handle form submission
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        if (formData.pickup.trim().toLowerCase() ===
+            formData.delivery.trim().toLowerCase()) {
+            alert("Pickup and delivery locations must be different.");
+            return;
+        }
+
+        console.log("Truck Search Details:", formData);
+        alert("Search details captured successfully!");
+    };
+
     return (
         <section className="hero-section py-5">
             <div className="container py-5">
@@ -44,7 +78,7 @@ function Hero() {
                                 Enter your transport details
                             </p>
 
-                            <form>
+                            <form onSubmit={handleSubmit}>
 
                                 <div className="mb-3">
                                     <label className="form-label fw-semibold">
@@ -53,8 +87,12 @@ function Hero() {
 
                                     <input
                                         type="text"
+                                        name="pickup"
                                         className="form-control form-control-lg"
                                         placeholder="Enter pickup city"
+                                        value={formData.pickup}
+                                        onChange={handleChange}
+                                        required
                                     />
                                 </div>
 
@@ -65,8 +103,12 @@ function Hero() {
 
                                     <input
                                         type="text"
+                                        name="delivery"
                                         className="form-control form-control-lg"
                                         placeholder="Enter destination city"
+                                        value={formData.delivery}
+                                        onChange={handleChange}
+                                        required
                                     />
                                 </div>
 
@@ -75,17 +117,33 @@ function Hero() {
                                         Cargo Weight
                                     </label>
 
-                                    <select className="form-select form-select-lg">
-                                        <option value="">Select cargo weight</option>
-                                        <option>Below 1 Ton</option>
-                                        <option>1–5 Tons</option>
-                                        <option>5–10 Tons</option>
-                                        <option>Above 10 Tons</option>
+                                    <select
+                                        name="weight"
+                                        className="form-select form-select-lg"
+                                        value={formData.weight}
+                                        onChange={handleChange}
+                                        required
+                                    >
+                                        <option value="">
+                                            Select cargo weight
+                                        </option>
+                                        <option value="BELOW_1_TON">
+                                            Below 1 Ton
+                                        </option>
+                                        <option value="1_5_TONS">
+                                            1–5 Tons
+                                        </option>
+                                        <option value="5_10_TONS">
+                                            5–10 Tons
+                                        </option>
+                                        <option value="ABOVE_10_TONS">
+                                            Above 10 Tons
+                                        </option>
                                     </select>
                                 </div>
 
                                 <button
-                                    type="button"
+                                    type="submit"
                                     className="btn btn-primary btn-lg w-100"
                                 >
                                     Search Available Trucks →
