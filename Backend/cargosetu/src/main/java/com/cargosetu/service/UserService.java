@@ -3,6 +3,7 @@ package com.cargosetu.service;
 
 import com.cargosetu.entity.User;
 import com.cargosetu.dto.RegisterRequest;
+import com.cargosetu.dto.UserResponse;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,5 +16,5 @@ public interface UserService {
     Optional<User> getUserById(Long id);
 
     Optional<User> getUserByEmail(String email);
-
+    UserResponse getCurrentUser();
 }

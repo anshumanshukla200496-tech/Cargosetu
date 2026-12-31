@@ -39,4 +39,12 @@ public class UserController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @GetMapping("/me")
+    public ResponseEntity<UserResponse> getCurrentUser() {
+
+        UserResponse response = userService.getCurrentUser();
+
+        return ResponseEntity.ok(response);
+    }
 }

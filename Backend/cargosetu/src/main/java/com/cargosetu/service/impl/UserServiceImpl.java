@@ -9,6 +9,9 @@ import com.cargosetu.enums.UserRole;
 import com.cargosetu.exception.DuplicateResourceException;
 import com.cargosetu.repository.UserRepository;
 import com.cargosetu.service.UserService;
+import com.cargosetu.dto.UserResponse;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -87,5 +90,33 @@ public class UserServiceImpl implements UserService {
                 savedUser.getId());
 
         return savedUser;
+    }
+
+    @Override
+    public UserResponse getCurrentUser() {
+
+        // Get currently authenticated user
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String email = authentication.getName();
+
+        // Find user in database
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found")
+                );
+
+        // Convert User entity into UserResponse DTO
+        UserResponse response = new UserResponse();
+
+        response.setId(user.getId());
+        response.setFullName(user.getFullName());
+        response.setEmail(user.getEmail());
+        response.setPhoneNumber(user.getPhoneNumber());
+        response.setRole(user.getRole());
+        response.setActive(user.isActive());
+
+        return response;
     }
 }
