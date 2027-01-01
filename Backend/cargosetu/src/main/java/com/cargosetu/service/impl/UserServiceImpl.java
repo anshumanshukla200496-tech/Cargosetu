@@ -1,6 +1,7 @@
 
 package com.cargosetu.service.impl;
 
+import com.cargosetu.exception.ResourceNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.cargosetu.dto.RegisterRequest;
@@ -12,10 +13,12 @@ import com.cargosetu.service.UserService;
 import com.cargosetu.dto.UserResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import com.cargosetu.dto.UpdateProfileRequest;
+import org.springframework.transaction.annotation.Transactional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.cargosetu.dto.ChangePasswordRequest;
 
 import java.util.List;
 import java.util.Optional;
@@ -118,5 +121,75 @@ public class UserServiceImpl implements UserService {
         response.setActive(user.isActive());
 
         return response;
+    }
+
+    @Override
+    @Transactional
+    public UserResponse updateProfile(
+            Long userId,
+            UpdateProfileRequest request) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "User not found with id: " + userId
+                        ));
+
+        user.setFullName(request.getFullName());
+        user.setPhoneNumber(request.getPhoneNumber());
+
+        User updatedUser = userRepository.save(user);
+
+        UserResponse response = new UserResponse();
+
+        response.setId(updatedUser.getId());
+        response.setFullName(updatedUser.getFullName());
+        response.setEmail(updatedUser.getEmail());
+        response.setPhoneNumber(updatedUser.getPhoneNumber());
+        response.setRole(updatedUser.getRole());
+        response.setActive(updatedUser.isActive());
+
+        return response;
+    }
+
+    @Override
+    @Transactional
+    public void changePassword(ChangePasswordRequest request) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String email = authentication.getName();
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        // Verify current password
+        if (!passwordEncoder.matches(
+                request.getCurrentPassword(),
+                user.getPasswordHash())) {
+
+            throw new IllegalArgumentException(
+                    "Current password is incorrect");
+        }
+
+        // Prevent using the same password
+        if (passwordEncoder.matches(
+                request.getNewPassword(),
+                user.getPasswordHash())) {
+
+            throw new IllegalArgumentException(
+                    "New password must be different from current password");
+        }
+
+        // Encode and save new password
+        user.setPasswordHash(
+                passwordEncoder.encode(request.getNewPassword()));
+
+        userRepository.save(user);
+
+        log.info("Password changed successfully for user ID: {}",
+                user.getId());
     }
 }

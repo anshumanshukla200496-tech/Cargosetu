@@ -5,12 +5,12 @@ import com.cargosetu.dto.RegisterRequest;
 import com.cargosetu.entity.User;
 import com.cargosetu.service.UserService;
 import com.cargosetu.dto.UserResponse;
-
+import com.cargosetu.dto.UpdateProfileRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.cargosetu.dto.ChangePasswordRequest;
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -46,5 +46,30 @@ public class UserController {
         UserResponse response = userService.getCurrentUser();
 
         return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<UserResponse> updateProfile(
+            @Valid @RequestBody UpdateProfileRequest request) {
+
+        UserResponse currentUser = userService.getCurrentUser();
+
+        UserResponse updatedUser = userService.updateProfile(
+                currentUser.getId(),
+                request
+        );
+
+        return ResponseEntity.ok(updatedUser);
+    }
+
+    @PutMapping("/me/change-password")
+    public ResponseEntity<String> changePassword(
+            @Valid @RequestBody ChangePasswordRequest request) {
+
+        userService.changePassword(request);
+
+        return ResponseEntity.ok(
+                "Password changed successfully"
+        );
     }
 }
