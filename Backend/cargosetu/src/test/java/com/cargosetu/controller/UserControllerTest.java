@@ -7,7 +7,7 @@ import com.cargosetu.entity.User;
 import com.cargosetu.enums.UserRole;
 import com.cargosetu.exception.GlobalExceptionHandler;
 import com.cargosetu.service.UserService;
-
+import com.cargosetu.security.JwtService;
 
 
 import org.junit.jupiter.api.Test;
@@ -25,7 +25,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
+import com.cargosetu.security.CustomUserDetailsService;
 @WebMvcTest(UserController.class)
 @Import(GlobalExceptionHandler.class)
 class UserControllerTest {
@@ -37,6 +37,12 @@ class UserControllerTest {
 
     @MockitoBean
     private UserService userService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private CustomUserDetailsService customUserDetailsService;
 
 
     @Test
